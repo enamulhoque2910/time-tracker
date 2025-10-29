@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Time Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⏱️ Daily Time Tracker</h1>
+            <p class="subtitle" id="currentDate">Loading...</p>
+        </header>
+
+        <main>
+            <!-- Daily Summary Cards -->
+            <section class="summary-section">
+                <h3>Today's Summary</h3>
+                <div class="summary-grid" id="summaryGrid">
+                    <!-- Task summary cards will be rendered here -->
+                </div>
+            </section>
+
+            <!-- Task Entry Controls -->
+            <section class="entry-section">
+                <h3>Log Time Entry</h3>
+                <div class="entry-form">
+                    <div class="form-group">
+                        <label for="taskSelect">Select Task:</label>
+                        <select id="taskSelect" class="form-control">
+                            <option value="">-- Choose Task --</option>
+                            <option value="Learning">Learning</option>
+                            <option value="Sleeping">Sleeping</option>
+                            <option value="Playing">Playing</option>
+                            <option value="Office">Office</option>
+                            <option value="DA">DA</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="startTime">Start Time:</label>
+                            <input type="time" id="startTime" class="form-control">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="endTime">End Time:</label>
+                            <input type="time" id="endTime" class="form-control">
+                        </div>
+                    </div>
+                    
+                    <button id="addEntryBtn" class="btn btn-primary">Add Entry</button>
+                </div>
+            </section>
+
+            <!-- Time Log Table -->
+            <section class="log-section">
+                <h3>Time Log</h3>
+                <div class="table-wrapper">
+                    <table class="log-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Task</th>
+                                <th>Start Time</th>
+                                <th>End Time</th>
+                                <th>Duration</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="logTableBody">
+                            <tr class="empty-row">
+                                <td colspan="6">No entries yet. Add your first time entry above!</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Daily Time Tracker • Track your 24 hours efficiently</p>
+            <!-- Future: Add auth, cloud sync, analytics -->
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
